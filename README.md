@@ -22,5 +22,33 @@ Karena kompetisi ini dievaluasi menggunakan metrik **Balanced Accuracy**, skrip 
 
 Pastikan *environment* Python Anda memiliki pustaka berikut. Skrip ini sangat disarankan untuk dijalankan di lingkungan *cloud* dengan dukungan GPU/CPU tinggi seperti **Kaggle Notebooks** atau **Google Colab**.
 
+
+💻 Cara Penggunaan
+Salin atau simpan seluruh skrip Python ke dalam satu sel di Jupyter Notebook atau sebagai file main.py.
+
+Jalankan skrip. Skrip akan secara berurutan melakukan:
+
+Pengunduhan train.csv, test.csv, dan sample_submission.csv via cache Kaggle.
+
+Preprocessing variabel kategori dan target.
+
+Melatih 3 model di masing-masing 5 lipatan data (total 15 sesi training).
+
+Menampilkan Skor Akhir Lokal (Balanced Accuracy) sebagai tolak ukur performa.
+
+Setelah proses selesai, skrip akan menghasilkan file submission_sota_ensemble.csv di direktori yang sama.
+
+📈 Metrik Evaluasi
+Kode ini dioptimalkan murni untuk Balanced Accuracy. Setiap algoritma di dalam skrip telah disuntikkan parameter penyeimbang bobot:
+
+class_weight='balanced' pada LightGBM.
+
+sample_weight=compute_sample_weight(...) pada XGBoost.
+
+auto_class_weights='Balanced' pada CatBoost.
+
+📁 Struktur Output
+submission_sota_ensemble.csv: File hasil akhir yang siap diunggah (submit) ke Kaggle Leaderboard. File ini berisi dua kolom utama: id dan health_condition.
+
 ```bash
 pip install pandas numpy scikit-learn lightgbm xgboost catboost kagglehub
